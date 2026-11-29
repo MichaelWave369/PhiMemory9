@@ -6,6 +6,7 @@ Caller must ensure quiescence and retain the expected head independently.
 import hashlib
 import hmac
 import json
+import re
 from pathlib import Path
 
 SCHEMA="phimemory9.emet.snapshot-witness.v1"
@@ -62,13 +63,17 @@ def verify(main,guard,receipt,*,key,fixture,generation,expected_head):
     if not isinstance(receipt,dict) or set(receipt)!={"body","mac"}:
         return result("shape")
     body,sig=receipt["body"],receipt["mac"]
-    if not isinstance(body,list) or len(body)!=4 or type(body[2]) is not int or not isinstance(sig,str):
+    if not isinstance(body,list) or len(body)!=4 or type(body[2]) is not int or not isinstance(sig,str) or re.fullmatch(r"[0-9a-f]{64}",sig) is None:
+        return result("shape")
+    if (not isinstance(body[0],str) or not isinstance(body[1],str) or
+            not isinstance(body[3],list) or len(body[3])!=2 or
+            any(not isinstance(v,str) or re.fullmatch(r"[0-9a-f]{64}",v) is None for v in body[3])):
         return result("shape")
     if not hmac.compare_digest(mac(key,b"emet-checkpoint-v1",canonical(body)),sig):
         return result("authentication")
     if body[:3]!=[SCHEMA,fixture,generation]:
         return result("context")
-    if not isinstance(expected_head,str) or not hmac.compare_digest(head(receipt),expected_head):
+    if not isinstance(expected_head,str) or re.fullmatch(r"[0-9a-f]{64}",expected_head) is None or not hmac.compare_digest(head(receipt),expected_head):
         return result("head")
     try:
         observed=pair(main,guard,key)
