@@ -37,8 +37,8 @@ def run_fixture():
         policy = store.set_policy(1)
         return store, policy
 
-    def issue(store, gid, policy):
-        grant = store.grant(gid, actor, context, "transfer", now=100, expires_at=200)
+    def issue(store, gid, policy, *, consent_expiry=200):
+        grant = store.grant(gid, actor, context, "transfer", now=100, expires_at=consent_expiry)
         packet = pack(store, [gid], actor, receiver, context, now=110, expires_at=190, expected_policy=policy)
         receipt = admit(store, packet, actor, receiver, now=120)
         t.assertTrue(verify_receipt(receipt, receiver, packet=packet))
@@ -57,14 +57,14 @@ def run_fixture():
 
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
-        for mode in ("withdrawal", "expiry", "policy-change", "sender-revocation", "receiver-revocation"):
+        for mode in ("withdrawal", "packet-expiry", "consent-expiry", "policy-change", "sender-revocation", "receiver-revocation"):
             directory = root/mode
             directory.mkdir()
             main, guard = directory/"main.sqlite", directory/"guard.sqlite"
             store, policy = setup(main, guard)
             with store:
                 add(store, parent, "root")
-                grant, packet, receipt = issue(store, parent, policy)
+                grant, packet, receipt = issue(store, parent, policy, consent_expiry=140 if mode == "consent-expiry" else 200)
                 if mode == "withdrawal":
                     store.withdraw_consent(grant.consent_id)
                 elif mode == "policy-change":
@@ -73,7 +73,7 @@ def run_fixture():
                     store.revoke_identity(actor.principal_id)
                 elif mode == "receiver-revocation":
                     store.revoke_identity(receiver.principal_id)
-                now = 190 if mode == "expiry" else 130
+                now = 190 if mode == "packet-expiry" else 150 if mode == "consent-expiry" else 130
                 rejected(store, packet, receipt, now)
             with LivingStore.open(main, guard, owner) as store:
                 rejected(store, packet, receipt, now)
@@ -120,6 +120,7 @@ def run_fixture():
             t.assertEqual(store.db.execute("SELECT count(*) FROM lm_lineage").fetchone()[0],0)
             t.assertEqual(store.db.execute("SELECT count(*) FROM lm_tokens").fetchone()[0],1)
             t.assertEqual(store.db.execute("SELECT count(*) FROM lm_receipts").fetchone()[0],1)
+            t.assertEqual(store.db.execute("SELECT count(*) FROM lm_guard.replays").fetchone()[0],3)
             t.assertEqual(store._gene(unrelated)["state"],"active")
             t.assertEqual(store.engine.memory(u.memory_id)["content"],"Unrelated invented observation")
             t.assertNotIn(marker,"\n".join(store.db.iterdump()))
@@ -168,7 +169,7 @@ def run_fixture():
 class EmetGovernedForgetting(unittest.TestCase):
     def test_native_lifecycle(self):
         report=run_fixture()
-        self.assertEqual(len(report["cases"]),9)
+        self.assertEqual(len(report["cases"]),10)
         self.assertEqual(report["status"],"HELD")
 
 
