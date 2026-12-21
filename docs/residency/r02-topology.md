@@ -1,0 +1,3 @@
+# R02 · Blobble topology
+
+Containment is an acyclic forest, sharing and dependency edges are separate and may be cyclic. Each ID refers to one physical-accounting claim. Invalid distinct-parent layouts fail. A bounds-and-visited traversal computes a union of allocation IDs (not the sum of tabs). A missing input prevents an upper bound, and bounds distinguish definitely over from uncertain. A child budget inherits the tightest ancestor cap, not a reserved share. Updates identify affected scopes including shared dependents using a bounded conservative reference traversal; no measured incremental speedup is claimed. The tests compare independently built set unions on 50 deterministic fixtures.
