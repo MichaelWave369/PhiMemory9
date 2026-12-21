@@ -1,0 +1,52 @@
+{
+  "schema": "phiresidency.campaign.v1",
+  "baseline": "d6e5ab1bead458d9af37636d2e81782bf4314276",
+  "policy": "normal exact-head green merge",
+  "production": "HELD",
+  "rungs": [
+    {
+      "id": "R00",
+      "status": "VERIFYING"
+    },
+    {
+      "id": "R01",
+      "status": "PENDING"
+    },
+    {
+      "id": "R02",
+      "status": "PENDING"
+    },
+    {
+      "id": "R03",
+      "status": "PENDING"
+    },
+    {
+      "id": "R04",
+      "status": "PENDING"
+    },
+    {
+      "id": "R05",
+      "status": "PENDING"
+    },
+    {
+      "id": "R06",
+      "status": "PENDING"
+    },
+    {
+      "id": "R07",
+      "status": "PENDING"
+    },
+    {
+      "id": "R08",
+      "status": "PENDING"
+    },
+    {
+      "id": "R09",
+      "status": "PENDING"
+    },
+    {
+      "id": "R10",
+      "status": "PENDING"
+    }
+  ]
+}

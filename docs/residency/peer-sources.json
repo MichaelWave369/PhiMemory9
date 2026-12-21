@@ -1,0 +1,61 @@
+{
+  "schema": "phiresidency.peer-sources.v1",
+  "authorization": "read_only",
+  "production_integration": "HELD",
+  "references": [
+    {
+      "name": "PhiMadaPrime",
+      "sha": "c1fac41bdc6a3813e4da1bd86f7a0b3b1b92aef8",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiOS",
+      "sha": "883a97a1797ab05ccfda866a2872a9a548a5eca6",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "phibot",
+      "sha": "cd5c5f5c406e5788b8ad9fa34ab20aeaab4353bd",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "Altermath",
+      "sha": "9506ff78dec6e14b5006039b87cc34aba33d0bc9",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiField",
+      "sha": "c1d8d453c7cb3ae65fbcc2bed1236cc83dc69e90",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiLemma",
+      "sha": "548a55cd24540b4b7741bd5e245c0e9b9923367d",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiGenesis",
+      "sha": "0ea4c24a3b0961fccf7d38cf2d8445e24df391bc",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiInfinitum",
+      "sha": "86b8844136c84a321ddad206a66f8fbc944fc5eb",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiMirage",
+      "status": "public main not confirmed"
+    },
+    {
+      "name": "SuperPhiVessel",
+      "sha": "74368e67fe59faecf42d1b9b6d752e9623981e10",
+      "scope": "public main reference only, no integration"
+    },
+    {
+      "name": "PhiStream",
+      "sha": "3dbffe98092bb17843c6ed3d4ff6b129c71a7436",
+      "scope": "public main reference only, no integration"
+    }
+  ]
+}
