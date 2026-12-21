@@ -1,0 +1,5 @@
+# R07 · Preservation and restoration
+
+P0 is no recoverable state; P1 is identity and reconstruction metadata only; P2 requires actual cooperative state; P3 requires independently verified app-specific checkpoint; P4 requires equivalent restoration under a specified contract. Only P1 is implemented and accepted. No URL, raw page contents, forms, tokens, cookies or process memory are captured. A discard or chart is not a checkpoint. Retrieving an identity manifest does not restore an application.
+
+A dedicated, operator-owned SQLite file has its own application identity and version. Existing foreign stores are opened read-only for rejection and verified unchanged in tests. One explicit operator-approved save commits atomically; an uncommitted interrupted update rolls back. Exact adapter/version, identity, scope, expiry and checksum are rechecked during restore. The integrity digest is not authenticity; custody depends on a trusted private operator directory. Current compatibility is schema v1 only.
