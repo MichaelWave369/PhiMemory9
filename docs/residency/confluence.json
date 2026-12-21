@@ -1,0 +1,67 @@
+{
+  "schema": "phiresidency.confluence.v1",
+  "authority": "none",
+  "production": "HELD",
+  "wire": {
+    "feedback": "local_review_only",
+    "authority_expansion": false,
+    "per_tab_bytes": "UNKNOWN_UNLESS_SEPARATELY_WITNESSED"
+  },
+  "peers": [
+    {
+      "repo": "PhiMadaPrime",
+      "contract": "review-only resource offer and receipt",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiOS",
+      "contract": "future OS residency adapter",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "phibot",
+      "contract": "typed model/VRAM witness",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "Altermath",
+      "contract": "allocation scoring research",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiField",
+      "contract": "pressure and telemetry envelopes",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiLemma",
+      "contract": "bounded invariant witness",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiGenesis",
+      "contract": "application-specific reconstruction metadata",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiMirage",
+      "contract": "observer claims only",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiInfinitum",
+      "contract": "shared topology research",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "SuperPhiVessel",
+      "contract": "viewer-only scope",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    },
+    {
+      "repo": "PhiStream",
+      "contract": "disabled coordination preview",
+      "integration": "DISABLED_NO_LIVE_COMPATIBILITY_CLAIM"
+    }
+  ]
+}
