@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ΦResidency</title><link rel="stylesheet" href="popup.css">
+<main><h1>ΦResidency</h1><p>Local browser metadata. No page contents, tab memory measurement, or automatic discard.</p>
+<label>Mode <select id="mode"><option>OBSERVE</option><option>ADVISORY</option></select></label>
+<button id="refresh">Refresh tabs</button> <button id="stop">Emergency disable</button>
+<div id="status" role="status" aria-live="polite"></div>
+<details><summary>Optional domain exclusions</summary><button id="permission">Allow Chrome domain metadata</button><label>Exact hostname <input id="domain" placeholder="example.org"></label><button id="exclude">Toggle exclusion</button><p>Domain matches stay local. URLs, page titles and browsing content are not recorded.</p></details>
+<h2>Windows and tabs</h2><ul id="items"></ul><h2>Recent tab lifecycle events</h2><ul id="events"></ul></main>
+<script type="module" src="popup.js"></script></html>

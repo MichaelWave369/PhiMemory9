@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "PhiResidency",
+  "version": "0.1.0",
+  "description": "Local, fail-closed Chrome resource observation and advice.",
+  "permissions": [
+    "storage"
+  ],
+  "optional_permissions": [
+    "tabs",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "ΦResidency",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}
