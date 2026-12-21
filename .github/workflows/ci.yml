@@ -118,3 +118,19 @@ jobs:
           path: |
             ${{ runner.temp }}/living-native/*.json
             ${{ runner.temp }}/living-native/benchmark/report.json
+
+  residency-windows:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read-only Win32 and native framing verification
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m compileall -q src/phiresidency
+          python -m unittest discover -s tests -p "test_residency_r06.py" -v
+          python -m phiresidency.native --diagnostics
