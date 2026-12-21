@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import LiveMemoryPanel from "./LiveMemoryPanel.jsx";
+const ResidencyPanel = React.lazy(() => import("./ResidencyPanel.jsx"));
 
 const STAGES = [
   { name: "ENTER", subtitle: "Receive", description: "Information crosses into the selected memory blob with a source pointer." },
@@ -46,6 +47,7 @@ function StageRing({ phase, onStageHover }) {
 }
 
 function App() {
+  const [residencyOpen, setResidencyOpen] = useState(false);
   const [phase, setPhase] = useState(0);
   const [blobs, setBlobs] = useState([START_BLOB]);
   const [activeId, setActiveId] = useState(START_BLOB.id);
@@ -128,6 +130,10 @@ function App() {
           <div className="warning">The inspector can show actual local SQLite receipts when started explicitly. The nine-stage controls below remain a separate, synthetic simulation.</div>
         </section>
 
+        <section className="res-launch" aria-label="Computational residency lab">
+          <button type="button" aria-expanded={residencyOpen} onClick={() => setResidencyOpen(v => !v)}>{residencyOpen ? "Close PhiResidency" : "Open PhiResidency Observatory"}</button>
+          {residencyOpen && <React.Suspense fallback={<p role="status">Loading synthetic residency fixture…</p>}><ResidencyPanel /></React.Suspense>}
+        </section>
         <LiveMemoryPanel />
         <section className="panel visual">
           <div className="panel-heading"><span>01 / NINE-STAGE GEAR</span><span>CYCLE {String(cycle).padStart(2, "0")}</span></div>

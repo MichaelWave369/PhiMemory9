@@ -30,6 +30,20 @@ jobs:
           unzip -q "$dir/chrome.zip" -d "$dir"
           npm --prefix "$dir/tools" install playwright-core@1.57.0 --ignore-scripts --no-audit --no-fund
           PLAYWRIGHT_MODULE="$dir/tools/node_modules/playwright-core/index.mjs" CHROMIUM_EXECUTABLE="$dir/chrome-linux64/chrome" timeout 65 node adapters/chrome/browser-smoke.mjs
+      - name: Isolated ΦResidency observatory browser smoke
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/residency-browser"
+          npm --prefix web install --ignore-scripts --no-audit --no-fund
+          npm --prefix web run build
+          mkdir -p "$dir/site/PhiMemory9"
+          cp -a web/dist/. "$dir/site/PhiMemory9/"
+          python -m http.server 18711 --bind 127.0.0.1 --directory "$dir/site" > "$dir/http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for n in {1..25}; do curl -fsS http://127.0.0.1:18711/PhiMemory9/ >/dev/null 2>&1 && break; sleep .2; done
+          PLAYWRIGHT_MODULE="$dir/tools/node_modules/playwright-core/index.mjs" CHROMIUM_EXECUTABLE="$dir/chrome-linux64/chrome" timeout 75 node scripts/residency_browser_smoke.mjs
       - name: Frozen Living Memory canonical vectors
         run: node scripts/living_conformance.mjs
       - name: Run demo
